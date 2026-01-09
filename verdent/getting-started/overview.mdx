@@ -1,0 +1,166 @@
+---
+title: Overview
+description: "Introduction to Verdent - the standalone AI development environment with parallel execution"
+---
+
+# Verdent
+
+> Verdent is a standalone AI development environment built for parallel execution and workspace isolation. Run multiple AI agents simultaneously across git worktrees, manage multiple projects, and work on complex features without context conflicts.
+
+---
+
+## Get Started in Minutes
+
+Prerequisites:
+
+- Git installed ([Installation Guide](/verdent/getting-started/git-installation))
+- Verdent subscription (starting at $19/month)
+
+**Install Verdent:**
+
+<Tabs>
+  <Tab title="macOS">
+    Download the installer from [verdent.ai/download](https://verdent.ai/download) and run the `.dmg` file. Available for Apple Silicon and Intel (macOS 11.0+).
+  </Tab>
+  <Tab title="Windows">
+    Download the installer from [verdent.ai/download](https://verdent.ai/download) and run the `.exe` file. Available for Windows 10 and 11 (x64, currently in beta).
+  </Tab>
+</Tabs>
+
+**Start using Verdent:**
+
+<Steps>
+  <Step title="Launch Verdent">
+    Open the Verdent application.
+  </Step>
+  <Step title="Sign In">
+    Sign in when prompted to authenticate with your Verdent account.
+  </Step>
+  <Step title="Open a Project">
+    Open an existing project or create a new one.
+  </Step>
+</Steps>
+
+You're ready to start coding with AI assistance! [Continue with Quick Start →](/verdent/getting-started/quick-start)
+
+<Tip>
+See [Installation](/verdent/getting-started/installation) for detailed setup options or [Git Installation](/verdent/getting-started/git-installation) if you need to install Git first.
+</Tip>
+
+---
+
+## What is Verdent?
+
+Verdent is a standalone AI development environment built for professional software projects. Traditional AI coding tools limit you to a single conversation. Verdent lets you run multiple AI agents in parallel, each in isolated workspaces, delivering reliable code without conflicts.
+
+**Plan-Verify-Code Workflow:**
+
+- **Plan** - Clarify requirements and design solutions with clear, visual logic diagrams
+- **Verify** - Automate test interactions and catch issues early with dedicated verifier subagents and browser tools through the Verify Loop
+- **Code** - Review, refactor, and improve your code with Code Diff, delivering clear results every time
+
+Verdent uses git worktree architecture to enable true parallel development. Each agent operates in complete isolation with its own working files, preventing context pollution and file conflicts. Verdent learns your project's patterns and adapts to your coding style. Define custom workflows and share configurations through version control for consistent AI behavior across your team.
+
+**Key capabilities:**
+
+- **Build features from descriptions**: Tell Verdent what you want to build in plain English. It will make a plan, write the code, and ensure it works through comprehensive verification.
+- **Debug and fix issues**: Describe a bug or paste an error message. Verdent will analyze your codebase, identify the problem, and implement a fix with multipass testing.
+- **Navigate and refactor any codebase**: Ask anything about your codebase and get thoughtful answers. Perform safe refactoring across multiple files while preserving functionality.
+- **Automate testing and verification**: Generate comprehensive unit and integration tests, verify code quality through iterative cycles, and ensure production readiness before delivery.
+- **Parallel development**: Work on multiple features simultaneously with agents in separate worktrees, then rebase completed work.
+- **Instant project switching**: Switch between projects instantly while maintaining session context for each.
+- **Review with Diff Lens**: Visually analyze all AI-generated changes before accepting.
+- **Share team configurations**: Version control project rules and subagent configurations for consistent team behavior.
+
+---
+
+## Why Developers Choose Verdent
+
+- **Multi-Provider Intelligence**: Unlike competitors locked to a single AI provider, Verdent orchestrates models from different providers (Claude, GPT-5, Gemini, Kimi) within a single workflow. Each specialized agent leverages the optimal model for its specific task.
+- **Plan-Verify-Code Workflow**: Plan precisely what to build, verify it works correctly before delivery, and code with confidence. Verdent asks clarifying questions, creates structured plans, automates verification, and ensures alignment before making changes. After generating a plan, choose **Edit** to refine or **Start Building** to execute.
+- **Production-Ready Verification**: Iterative testing cycles ensure code passes comprehensive testing before delivery. Verdent automatically generates, tests, and repairs code until it works correctly. Each result includes detailed summaries with interactive code diffs and verification results.
+- **Parallel Agent Execution**: Run multiple AI agents concurrently across git worktrees. Each agent operates in complete isolation, enabling true parallel development without file conflicts.
+- **Git Worktree Architecture**: Each worktree is an isolated working directory with its own working files, sharing git history with the main repository. Prevents the context pollution and file contention issues common in single-workspace tools.
+- **Native Desktop Performance**: As a standalone application, Verdent isn't constrained by browser or extension limitations. Direct system access enables faster file operations and deeper integration.
+
+---
+
+## Pricing Plans
+
+Verdent uses a credit-based pricing model with four tiers:
+
+| Plan | Price | Monthly Credits* | Best For |
+|------|-------|------------------|----------|
+| **Free Trial** | $0 | 100 (7 days) | One-time offer per new user |
+| **Starter** | $19/month | 320 | Light users & first-time explorers |
+| **Pro** | $59/month | 1,000 | Regular users & mid-sized projects |
+| **Max** | $179/month | 3,000 | Heavy users & demanding tasks |
+
+<Note>
+*Limited-time 2× bonus active: All plans currently include double credits (320 becomes 640, 1,000 becomes 2,000, 3,000 becomes 6,000). Verdent will provide 15+ days advance notice before this bonus ends. All plans include access to Claude Sonnet 4.5, GPT-5, and GPT-5-Codex.
+</Note>
+
+<Tip>
+  Credits are shared across both Verdent for Visual Studio Code and the Verdent desktop app, enabling seamless workflow integration between platforms.
+</Tip>
+
+---
+
+## Use Cases at a Glance
+
+<CardGroup cols={2}>
+  <Card title="Writing New Code" icon="code">
+    Autonomous planning and implementation of new features, components, and functions across multiple files with intelligent task breakdown.
+  </Card>
+  <Card title="Code Understanding" icon="book">
+    Deep codebase analysis, explaining complex functions, identifying patterns, and performing safe refactoring while preserving functionality.
+  </Card>
+  <Card title="Testing & Debugging" icon="bug">
+    Comprehensive test generation, bug diagnosis from error messages, and multipass repair cycles until code passes verification.
+  </Card>
+  <Card title="Multi-File Operations" icon="folder-tree">
+    Coordinated changes across multiple files with understanding of project structure, dependencies, and architectural improvements.
+  </Card>
+  <Card title="Parallel Feature Development" icon="layer-group">
+    Run multiple agents simultaneously in separate worktrees. Build features in parallel and merge completed work without conflicts.
+  </Card>
+  <Card title="Multi-Project Management" icon="folder-tree">
+    Switch between projects instantly while maintaining session context. Perfect for developers managing multiple codebases.
+  </Card>
+</CardGroup>
+
+---
+
+## FAQs
+
+<Accordion title="What is Plan Mode?">
+Plan Mode is a read-only execution mode where Verdent analyzes code, conducts research, and creates detailed implementation plans without modifying files or executing commands. After generating a plan, Verdent presents two options: **Edit** (to request modifications and refine the plan) or **Start Building** (to switch to Agent Mode and begin execution). The agent can ask clarifying questions to remove uncertainty before execution. This mode is ideal for complex tasks where you want to review the approach before committing to changes, ensuring alignment between your expectations and Verdent's proposed solution.
+</Accordion>
+
+<Accordion title="What is a git worktree?">
+A git worktree is an isolated working directory linked to the same repository. Verdent uses worktrees to enable parallel development without file conflicts. Each worktree has its own working files but shares git history with the main repository.
+</Accordion>
+
+<Accordion title="How is Verdent different from the VS Code extension?">
+Verdent is a standalone application with features designed for parallel development:
+
+- **Parallel agents** - Run multiple agents in separate worktrees simultaneously
+- **Project management** - Switch between projects while maintaining session state
+- **Diff Lens** - Visual diff analysis tool for reviewing changes
+- **Native performance** - Not constrained by extension or browser limitations
+
+Both share the same credit pool.
+</Accordion>
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/verdent/getting-started/quick-start">
+    Complete your first task with Verdent
+  </Card>
+  <Card title="Core Concepts" icon="lightbulb" href="/verdent/getting-started/core-concepts">
+    Understand projects, workspaces, and parallel execution
+  </Card>
+</CardGroup>

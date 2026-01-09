@@ -1,0 +1,246 @@
+---
+title: Core Concepts
+description: "Understanding projects, tasks, workspaces, and parallel execution in Verdent"
+---
+
+Verdent introduces concepts unique to its parallel development architecture. Understanding these concepts will help you work effectively with multiple agents, worktrees, and projects.
+
+---
+
+## Projects
+
+A **project** in Verdent is a git repository that you're actively working on. Projects are the top-level organizational unit.
+
+**Project Features:**
+
+- **Session Persistence**: Each project maintains its own session history
+- **Independent Configuration**: Project rules (AGENTS.md) and MCP servers per project
+- **Quick Switching**: Instantly switch between projects without losing context
+
+**Project Management:**
+
+| Action | Description |
+|--------|-------------|
+| **Open Project** | Choose a directory to work on |
+| **Recent Projects** | Quick access to previously opened projects |
+| **Project Overview** | View active projects and tasks at a glance |
+
+---
+
+## Workspaces
+
+A **workspace** in Verdent is a git worktree, an isolated working directory linked to the same repository.
+
+**Workspace Types:**
+
+- **Base Workspace** - The primary working directory on your chosen branch. Reference point for creating new worktrees, where rebased work ends up. Typically clean and stable.
+- **Task Worktrees** - Isolated directories for specific tasks. Each has a complete copy of repository files, a separate branch for the task, and the AI agent works exclusively here. Rebased back to base when complete.
+
+**Workspace Isolation Benefits:**
+
+| Benefit | Description |
+|---------|-------------|
+| **No Conflicts** | Agents never modify the same files simultaneously |
+| **Safe Experimentation** | Changes can be discarded without affecting other work |
+| **Parallel Execution** | Multiple agents work in different worktrees concurrently |
+| **Clean Rebases** | Each worktree produces a clean, reviewable branch |
+
+**Workspace Management:**
+
+| Action | Description |
+|--------|-------------|
+| **Delete Workspace** | Remove a worktree when no longer needed |
+| **Rebase to master** | Apply worktree changes to the master branch |
+| **Sync with master** | Pull latest changes from master into the worktree |
+
+---
+
+## Tasks
+
+A **task** is a specific piece of work you're doing within a project. Tasks represent individual coding sessions or features.
+
+**Task Lifecycle:**
+
+<Steps>
+  <Step title="Create Task">
+    Start a new task by describing what you want to build
+  </Step>
+  <Step title="Assign Worktree">
+    Verdent creates or assigns a worktree for the task
+  </Step>
+  <Step title="Work with Agent">
+    AI agent works in the isolated worktree
+  </Step>
+  <Step title="Review & Rebase">
+    Review changes with Diff Lens, then rebase to master
+  </Step>
+</Steps>
+
+**Task Management:**
+
+| Action | Description |
+|--------|-------------|
+| **New Task** | Start a new task with a dedicated worktree |
+| **Switch Task** | Navigate between active tasks |
+| **Task Changes** | View what has changed within a task with Diff Lens |
+
+**Task States:**
+
+| State | Description |
+|-------|-------------|
+| **Active** | Currently being worked on by an agent |
+| **Paused** | Temporarily suspended, can be resumed |
+| **Completed** | Work complete, awaiting review and rebase |
+
+---
+
+## Parallel Execution
+
+Verdent's defining feature is the ability to run multiple AI agents simultaneously, each in its own isolated worktree.
+
+### How Parallel Execution Works
+
+```mermaid
+flowchart TD
+    P[my-app Project] --> B[Base Workspace<br/>master branch]
+    P --> W1[Worktree 1<br/>feature-login]
+    P --> W2[Worktree 2<br/>fix-api-bug]
+    P --> W3[Worktree 3<br/>update-docs]
+
+    W1 --> A1[Agent 1]
+    W2 --> A2[Agent 2]
+    W3 --> A3[Agent 3]
+```
+
+**Each agent:**
+- Has its own complete copy of the codebase
+- Operates with isolated context
+- Cannot interfere with other agents
+- Produces reviewable, rebaseable changes
+
+### When to Use Parallel Execution
+
+| Scenario | Recommended Approach |
+|----------|---------------------|
+| **Independent features** | Separate worktrees, parallel agents |
+| **Bug fixes + feature work** | Separate worktrees, parallel agents |
+| **Sequential dependencies** | Single worktree, sequential tasks |
+| **Quick fixes** | Base workspace, single agent |
+
+<Tip>
+Use parallel execution for independent work. For tasks with dependencies, work sequentially to ensure correct ordering.
+</Tip>
+
+---
+
+## Git Worktree Integration
+
+Verdent leverages Git's worktree feature for workspace isolation.
+
+### What is a Git Worktree?
+
+A git worktree is a linked working directory that shares git history with the main repository:
+
+- **Shared History**: All commits, branches, and tags are shared
+- **Separate Working Files**: Each worktree has its own file state
+- **Branch Association**: Each worktree is associated with a different branch
+- **Native Git Feature**: Standard git functionality, works with all git hosts
+
+### Prerequisites
+
+Git worktree requires **Git 2.20+** installed on your system. See [Git Installation](/verdent/getting-started/git-installation) if you need to install or upgrade Git.
+
+---
+
+## Execution Modes
+
+Verdent supports two primary execution modes that control how the AI handles permissions and interactions:
+
+**Primary Modes:**
+
+- **Agent Mode** (default) - Full autonomous execution with file modifications and command execution. Best for active development, implementing features, bug fixes, and running tests.
+- **Plan Mode** - Read-only mode for analysis and planning without file modifications. Can ask clarifying questions before execution. Excellent for complex tasks, reviewing approaches, and architectural decisions.
+
+<Tip>
+To switch between modes, press `Shift + Tab` or `Ctrl + .`, or click the **Switch Mode** button in the input box.
+</Tip>
+
+**Learn more:** [Execution Modes Overview](/verdent/execution-modes/overview)
+
+---
+
+## Model Selection
+
+Verdent orchestrates models from multiple AI providers (Claude, GPT-5, Gemini, MiniMax) within a single workflow. Each specialized agent can leverage the optimal model for its specific task.
+
+**Available Models:**
+
+| Provider  | Model                  | Best For                                         | Cost Efficiency                 |
+| --------- | ---------------------- | ------------------------------------------------ | ------------------------------- |
+| Anthropic | Claude Opus 4.5        | Great for deep coding tasks and problem-solving. | 1.5x cost                       |
+| Anthropic | Claude Sonnet 4.5      | Balanced complex tasks                           | 1x baseline                     |
+| Anthropic | Claude Sonnet 4.5 1M   | Long or complex tasks (\>200k input)             | 0.5x efficiency (2x cost)       |
+| Anthropic | Claude Haiku 4.5       | Fast, simple tasks                               | 3.2x more efficient than Sonnet |
+| OpenAI    | GPT-5 (Beta)           | Reasoning and creativity                         | 1.3x more efficient than Sonnet |
+| OpenAI    | GPT-5-Codex (Beta)     | Coding and debugging                             | 1.3x more efficient than Sonnet |
+| Google    | Gemini 3 Pro           | Advanced reasoning and multimodal                | Variable                        |
+| Moonshot  | Kimi K2 Series         | Fast model for coding                            | 3.1x more efficient than Sonnet |
+
+**Learn more:** [Configuration Settings](/verdent/configuration/settings)
+
+---
+
+## FAQs
+
+<Accordion title="What happens if two agents try to modify the same file?">
+They can't. Each agent works in a separate worktree with its own copy of all files. Worktree isolation prevents any file conflicts between agents. Conflicts only need to be resolved during rebase, following standard git rebase practices.
+</Accordion>
+
+<Accordion title="How many parallel agents can I run?">
+Verdent doesn't impose a hard limit. Practical limits depend on:
+- **System resources**: Each agent consumes memory and CPU
+- **API rate limits**: Credit consumption scales with active agents
+- **Git worktree limits**: Git handles many worktrees efficiently
+
+Most users run 2-4 parallel agents effectively.
+</Accordion>
+
+<Accordion title="Do worktrees share node_modules and other dependencies?">
+No, each worktree is a complete copy of the working directory. You may need to install dependencies (`npm install`, `pip install`, etc.) in each new worktree. Some users configure shared caches to speed up dependency installation.
+</Accordion>
+
+<Accordion title="What's the difference between a task and a worktree?">
+- **Task**: The work you're doing (conceptual)
+- **Worktree**: The isolated directory where the work happens (physical)
+
+One worktree can support multiple tasks sequentially, but for parallel work, each task needs its own worktree.
+</Accordion>
+
+<Accordion title="Do parallel agents share context with each other?">
+No. Each agent operates with isolated context in its own worktree. Agents cannot see or interfere with each other's work. This isolation prevents conflicts and context pollution.
+</Accordion>
+
+<Accordion title="Does Verdent work with non-git repositories?">
+Yes. If your project doesn't have Git initialized, Verdent creates its own Git repository for tracking changes and enabling workspace isolation. The worktree feature requires Git, but Verdent handles the setup automatically.
+</Accordion>
+
+<Accordion title="What happens if I delete a workspace with uncommitted changes?">
+Uncommitted changes are lost. Before deleting a workspace, review changes with Diff Lens and rebase any work you want to keep.
+</Accordion>
+
+<Accordion title="How do I discard changes from a task I don't want?">
+Use the Discard Changes feature in the Source Control tab, or delete files directly in the Explorer tab.
+</Accordion>
+
+---
+
+## See Also
+
+<CardGroup cols={2}>
+  <Card title="Parallel Execution" icon="layer-group" href="/verdent/core-features/parallel-execution">
+    Deep dive into parallel execution
+  </Card>
+  <Card title="Workspace Isolation" icon="code-branch" href="/verdent/core-features/workspace-isolation">
+    Git worktree architecture details
+  </Card>
+</CardGroup>
