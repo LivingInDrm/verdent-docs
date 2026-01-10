@@ -25,6 +25,13 @@ Verdent uses a multi-panel layout with six main areas:
 - **Middle Panel** - Chat view, integrated editor, Diff Lens, and terminal
 - **Chat Input Box** - Text input with context controls, mode selection, and send button
 
+<Frame>
+  <img src="/images/main-interface-layout.png" alt="Main Interface Layout" />
+</Frame>
+
+
+
+
 <Tip>
 Resize any panel by dragging its edges. Your layout preferences are saved automatically.
 </Tip>
@@ -203,9 +210,46 @@ The middle panel displays your work and can show multiple views.
 
 ## Chat Input Box
 
+## Prompt Bar
+
+The Prompt Bar is where you describe what you want Verdent to do. It supports natural-language requests, quick context attachments, and run settings.
+
+<Frame>
+  <img src="/images/prompt-bar.png" alt="Prompt Bar" />
+</Frame>
+
+**Prompt Input & Send**
+
+- Type your request in the input area.
+- Press Enter or click Send to submit.
+- Use `/` for commands.
+- Use `@` to search files.
+
+**Run Controls**
+
+Use the controls below the input to configure how Verdent runs this request:
+
+- **Mode**: choose how Verdent works, Agent Mode (execute) or Plan Mode (clarify + plan).
+- **Model / Preset**: select the model used for this task.
+- **Thinking depth**: adjust how deeply the model reasons (if available).
+
+<Frame>
+  <img src="/images/run-controls.png" alt="Run Controls" />
+</Frame>
+
+**Context Attachments**
+
+Attach files to improve accuracy:
+
+- **@ (Codebase files)**: attach files from the current repository.
+- **Pin (Local files)**: attach files from your computer.
+
+<Frame>
+  <img src="/images/attachments.png" alt="Context Attachments" />
+</Frame>
+
 The chat input box is where you interact with Verdent:
 
-**Input Components:**
 
 | Component | Description |
 |-----------|-------------|

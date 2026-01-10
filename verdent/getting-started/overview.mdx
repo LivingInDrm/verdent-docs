@@ -1,89 +1,70 @@
 ---
 title: Overview
-description: "Introduction to Verdent - the standalone AI development environment with parallel execution"
----
-
-# Verdent
-
-> Verdent is a standalone AI development environment built for parallel execution and workspace isolation. Run multiple AI agents simultaneously across git worktrees, manage multiple projects, and work on complex features without context conflicts.
+description: Verdent is **an AI-native desktop app for building software**. It helps you turn ideas into executable plans, run work reliably, and stay in flow—while it handles the busywork and parallel tasks.
 
 ---
 
-## Get Started in Minutes
+## What you can do with Verdent
 
-Prerequisites:
+- **Build from scratch:** describe your idea and iterate to a working result.
+- **Work on real codebases:** ship features, refactor, and optimize inside existing repos.
+- **Debug & fix bugs:** reproduce issues, pinpoint root causes, and fix until tests pass.
+- **Go beyond coding:** research, documentation, data analysis, and chart generation.
 
-- Git installed ([Installation Guide](/verdent/getting-started/git-installation))
-- Verdent subscription (starting at $19/month)
+Verdent is your work partner. Start with the tasks above, then keep exploring—if you can describe the goal, Verdent can help you move it forward.
 
-**Install Verdent:**
+## Getting Started
+1.	Download Verdent from the website and install it.
+2.	Open Verdent and create or open a project folder.
+<Frame caption="Open an existing project or create a new one">
+  <img src="/images/get-started1.png" alt="Open project" />
+</Frame>
+3.	Describe what you want (you can attach context via files/logs when needed).
+<Frame caption="Describe your first task here">
+  <img src="/images/get-started2.png" alt="Describe task" />
+</Frame>
+4.	Send it, and Verdent will execute your task and ultimately provide the result.
+<Frame caption="Send, Get Result">
+  <img src="/images/get-started3.png" alt="Get result" />
+</Frame>
 
-<Tabs>
-  <Tab title="macOS">
-    Download the installer from [verdent.ai/download](https://verdent.ai/download) and run the `.dmg` file. Available for Apple Silicon and Intel (macOS 11.0+).
-  </Tab>
-  <Tab title="Windows">
-    Download the installer from [verdent.ai/download](https://verdent.ai/download) and run the `.exe` file. Available for Windows 10 and 11 (x64, currently in beta).
-  </Tab>
-</Tabs>
+## Core Concepts
 
-**Start using Verdent:**
+- **Agent Mode — "Just do it."**  
+  Give a goal, and Verdent breaks it into steps, executes, and delivers clear outputs.
 
-<Steps>
-  <Step title="Launch Verdent">
-    Open the Verdent application.
-  </Step>
-  <Step title="Sign In">
-    Sign in when prompted to authenticate with your Verdent account.
-  </Step>
-  <Step title="Open a Project">
-    Open an existing project or create a new one.
-  </Step>
-</Steps>
+- **Plan Mode — "Think together, then execute."**  
+  Start with a vague idea; Verdent helps clarify requirements, identify risks, and produce an executable plan.
 
-You're ready to start coding with AI assistance! [Continue with Quick Start →](/verdent/getting-started/quick-start)
+- **Tasks — Parallelize non-coding work.**  
+  Run multiple threads of thinking/research/analysis without waiting or losing context.
 
-<Tip>
-See [Installation](/verdent/getting-started/installation) for detailed setup options or [Git Installation](/verdent/getting-started/git-installation) if you need to install Git first.
-</Tip>
-
----
-
-## What is Verdent?
-
-Verdent is a standalone AI development environment built for professional software projects. Traditional AI coding tools limit you to a single conversation. Verdent lets you run multiple AI agents in parallel, each in isolated workspaces, delivering reliable code without conflicts.
-
-**Plan-Verify-Code Workflow:**
-
-- **Plan** - Clarify requirements and design solutions with clear, visual logic diagrams
-- **Verify** - Automate test interactions and catch issues early with dedicated verifier subagents and browser tools through the Verify Loop
-- **Code** - Review, refactor, and improve your code with Code Diff, delivering clear results every time
-
-Verdent uses git worktree architecture to enable true parallel development. Each agent operates in complete isolation with its own working files, preventing context pollution and file conflicts. Verdent learns your project's patterns and adapts to your coding style. Define custom workflows and share configurations through version control for consistent AI behavior across your team.
-
-**Key capabilities:**
-
-- **Build features from descriptions**: Tell Verdent what you want to build in plain English. It will make a plan, write the code, and ensure it works through comprehensive verification.
-- **Debug and fix issues**: Describe a bug or paste an error message. Verdent will analyze your codebase, identify the problem, and implement a fix with multipass testing.
-- **Navigate and refactor any codebase**: Ask anything about your codebase and get thoughtful answers. Perform safe refactoring across multiple files while preserving functionality.
-- **Automate testing and verification**: Generate comprehensive unit and integration tests, verify code quality through iterative cycles, and ensure production readiness before delivery.
-- **Parallel development**: Work on multiple features simultaneously with agents in separate worktrees, then rebase completed work.
-- **Instant project switching**: Switch between projects instantly while maintaining session context for each.
-- **Review with Diff Lens**: Visually analyze all AI-generated changes before accepting.
-- **Share team configurations**: Version control project rules and subagent configurations for consistent team behavior.
+- **Workspaces — Parallelize code changes safely.**  
+  Each workspace is an isolated code environment with its own change history, so multiple implementations can run in parallel without interfering.
 
 ---
 
 ## Why Developers Choose Verdent
 
-- **Multi-Provider Intelligence**: Unlike competitors locked to a single AI provider, Verdent orchestrates models from different providers (Claude, GPT-5, Gemini, Kimi) within a single workflow. Each specialized agent leverages the optimal model for its specific task.
-- **Plan-Verify-Code Workflow**: Plan precisely what to build, verify it works correctly before delivery, and code with confidence. Verdent asks clarifying questions, creates structured plans, automates verification, and ensures alignment before making changes. After generating a plan, choose **Edit** to refine or **Start Building** to execute.
-- **Production-Ready Verification**: Iterative testing cycles ensure code passes comprehensive testing before delivery. Verdent automatically generates, tests, and repairs code until it works correctly. Each result includes detailed summaries with interactive code diffs and verification results.
-- **Parallel Agent Execution**: Run multiple AI agents concurrently across git worktrees. Each agent operates in complete isolation, enabling true parallel development without file conflicts.
-- **Git Worktree Architecture**: Each worktree is an isolated working directory with its own working files, sharing git history with the main repository. Prevents the context pollution and file contention issues common in single-workspace tools.
-- **Native Desktop Performance**: As a standalone application, Verdent isn't constrained by browser or extension limitations. Direct system access enables faster file operations and deeper integration.
+- **Stronger results you can trust by default**
+  - Verdent pairs a **world-class coding agent** with **multiple frontier models**, then makes every run transparent with structured steps and clear code-change summaries.
 
----
+- **Fast delivery without losing quality**
+  - Minimal, distraction-free UI built for high-efficiency AI collaboration.
+  - "Send a task, it runs" — with clear progress, clear outputs, and built-in review/quality checks.
+
+- **Turns vague ideas into executable plans**
+  - **Plan Mode** helps users clarify goals, surface gaps/risks, and turn incomplete thoughts into structured, step-by-step plans.
+  - Users stay in control: accept/modify/skip suggestions, then execute with full visibility.
+
+- **Built for parallel work—--stay in flow under interruptions.**
+  - Use **Tasks** to parallelize “thinking work” (research, clarification, comparisons, code reading) with instant switching—no idle time.
+  - Use **Workspaces** to parallelize “code-changing work” safely in isolated environments (separate change state, commits, branches).
+  - When urgent work interrupts, spin up a new Workspace, keep the original intact, then merge or discard confidently.
+
+- **More than coding: a single tool for end-to-end work**
+  - Beyond code: documentation/PRDs, data analysis + charts, and industry/competitor research.
+  - Helps one person cross boundaries (frontend/backend/deploy/testing) and deliver end-to-end outcomes.
 
 ## Pricing Plans
 
@@ -122,10 +103,28 @@ Verdent uses a credit-based pricing model with four tiers:
     Coordinated changes across multiple files with understanding of project structure, dependencies, and architectural improvements.
   </Card>
   <Card title="Parallel Feature Development" icon="layer-group">
-    Run multiple agents simultaneously in separate worktrees. Build features in parallel and merge completed work without conflicts.
+    Run multiple agents simultaneously with Workspaces. Build features in parallel and merge completed work without conflicts.
   </Card>
   <Card title="Multi-Project Management" icon="folder-tree">
     Switch between projects instantly while maintaining session context. Perfect for developers managing multiple codebases.
+  </Card>
+  <Card title="Plan & Clarify Together" icon="messages-square">
+    Turn vague ideas into an executable plan with Plan Mode. Verdent proactively clarifies requirements, surfaces risks, and structures next steps before execution.
+  </Card>
+  <Card title="Solution Comparison & Decision-Making" icon="git-compare">
+    Explore multiple approaches, compare trade-offs (complexity, scope, risk), and converge on a clear direction—then execute with full transparency.
+  </Card>
+  <Card title="Documentation & PRD Drafting" icon="file-text">
+    Draft PRDs, specs, and technical docs from scattered notes. Iterate with clarification, organize scope, and produce review-ready documents.
+  </Card>
+  <Card title="Data Analysis & Charts" icon="bar-chart">
+    Import CSV/Excel/logs and ask questions in natural language. Verdent runs the analysis and outputs clear charts and actionable conclusions.
+  </Card>
+  <Card title="Industry & Competitor Research" icon="search">
+    Gather information across sources, synthesize insights into structured conclusions, and keep digging with follow-up questions.
+  </Card>
+  <Card title="From Idea to Demo" icon="rocket">
+    Turn an idea into a working prototype quickly—generate key flows, wire up core logic, and produce a demo you can share.
   </Card>
 </CardGroup>
 
