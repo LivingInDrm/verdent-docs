@@ -12,7 +12,7 @@ Verdent is available in two versions:
 - **Verdent Deck**: MacOS Desktop App
 - **Verdent for VS Code**: VS Code Extension
 
-Key features include running multiple AI agents in parallel, code review capabilities, DiffLens for explaining code changes with context, and full control over AI subagents.
+Key features include running multiple AI agents in parallel, code review capabilities, and full control over AI subagents.
 
 Learn more at [verdent.ai](https://verdent.ai)
 

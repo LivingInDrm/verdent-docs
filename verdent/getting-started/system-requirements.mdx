@@ -1,18 +1,18 @@
 ---
 title: System Requirements & Compatibility
-description: "Supported platforms, technical stack, and compatibility information for Verdent"
+description: "Supported platforms, system requirements, and compatibility information for Verdent"
 ---
 
-Verdent is a standalone application with specific system requirements for optimal performance.
+Verdent is a desktop application. The requirements below help ensure smooth performance.
 
 ---
 
 ## Supported Operating Systems
 
-| Operating System | Supported Versions | Architecture | Status |
-|-----------------|-------------------|--------------|--------|
-| **macOS** | macOS 11 (Big Sur) and later | Intel and Apple Silicon | Full support |
-| **Windows** | Windows 10, Windows 11 | 64-bit only | Beta |
+| Operating System | Supported Versions | Architecture |
+|-----------------|-------------------|--------------|
+| **macOS** | macOS 11 (Big Sur) and later | Intel and Apple Silicon |
+| **Windows** | Windows 10, Windows 11 | 64-bit only |
 
 <Note>
 32-bit operating systems are not supported. Windows 7 and 8.x are not supported. Linux is not currently supported.
@@ -20,154 +20,68 @@ Verdent is a standalone application with specific system requirements for optima
 
 ---
 
-## Prerequisites
-
-### Git (Required)
-
-Git is **required** for Verdent. The application uses git worktrees for workspace isolation.
-
-| Requirement | Minimum | Recommended |
-|-------------|---------|-------------|
-| **Git Version** | 2.20+ | 2.30+ |
-
-**Installation guides:**
-- [Git Installation Guide](/verdent/getting-started/git-installation)
-
-**Verify your Git installation:**
-```bash
-git --version
-```
-
-### Node.js (Optional)
-
-Node.js is optional but recommended if you'll be using MCP servers that run on Node.js.
-
-| Requirement | Minimum |
-|-------------|---------|
-| **Node.js Version** | 18.0+ |
-
----
-
 ## Hardware Requirements
 
-### Minimum Requirements
+### Minimum
 
 | Component | Specification |
 |-----------|---------------|
 | **RAM** | 4 GB |
-| **Disk Space** | 500 MB for application |
+| **Disk Space** | ~900 MB for the application |
 | **CPU** | Any 64-bit processor |
 
-### Recommended Specifications
+### Recommended
 
-For optimal performance, especially with parallel agents:
-
-* **RAM**: 8 GB or more
-* **CPU**: Multi-core processor for concurrent agent execution
-* **Disk Space**: 2 GB+ for application, worktrees, and caching
-
-<Tip>
-Parallel agent execution scales with available system resources. More RAM and CPU cores enable more concurrent agents.
-</Tip>
-
-<Warning>
-Recommended specifications are general guidelines. Parallel agent execution and large codebases may require additional resources beyond these minimums.
-</Warning>
+* **RAM**: 8 GB or more  
+* **CPU**: Multi-core processor  
+* **Disk Space**: 2 GB+ (app + project files + caching)
 
 ---
 
-## Disk Space Requirements
+## Disk Space Notes
+
+Verdent may create additional copies of your project files when using multiple workspaces.
 
 | Component | Space Required |
-|-----------|----------------|
-| **Application** | ~500 MB |
-| **Per Worktree** | Varies (copy of project files) |
-| **Session History** | ~50 MB per project |
-| **Caching** | ~100 MB |
+|----------|----------------|
+| **Application** | ~900 MB |
+| **Per workspace** | Depends on project size |
+| **Session History** | ~50 MB per project (typical) |
+| **Caching** | ~100 MB (typical) |
 
 <Note>
-Each git worktree creates a complete copy of your project's working files. Large projects will require proportionally more disk space when using multiple worktrees.
+If you work with large projects and many workspaces, disk usage can grow quickly.
 </Note>
-
-### Worktree Space Estimation
-
-```
-Total Space = Application + (Project Size × Number of Worktrees) + Session History
-```
-
-**Example:**
-- Application: 500 MB
-- Project: 200 MB
-- 4 Worktrees: 200 MB × 4 = 800 MB
-- Session History: 50 MB
-- **Total**: ~1.35 GB
 
 ---
 
 ## Network Requirements
 
-Verdent requires an **active internet connection** to function.
-
-### Connectivity Requirements
-
-* **Connection Type**: Stable broadband internet connection
-* **Protocol**: Outbound HTTPS connections to Verdent's API endpoints
-* **Bandwidth**: Sufficient for code context transmission and AI response streaming
-
-### Firewall & Proxy Considerations
-
-For corporate environments or users behind firewalls:
-
-**Required Access:**
-* Outbound HTTPS traffic to Verdent's API domains
-* Verdent handles routing to multiple model providers (Claude, GPT-5, Gemini, MiniMax, etc.)
-* No inbound firewall rules or port forwarding needed
-
-**Enterprise Setup:**
-* Corporate firewalls must allow outbound HTTPS to Verdent service endpoints
-* Proxy servers should pass through API requests
-* SSL/TLS inspection may require exceptions for Verdent endpoints
-
-<Warning>
-Without internet connectivity, Verdent cannot process requests or provide any AI-assisted functionality. The application will not work offline.
-</Warning>
+Verdent requires an **active internet connection** to communicate with AI services. The application does not work offline.
 
 ---
 
-## FAQs
+## Advanced
 
-<Accordion title="Does Verdent work offline?">
-No. Verdent requires an active internet connection to communicate with AI services. All AI processing happens in the cloud.
+<Accordion title="Git dependency (managed by Verdent)">
+Verdent uses Git worktrees for workspace isolation.
+
+You don’t need to install Git ahead of time. If Git is missing or incompatible, Verdent will prompt you after launch and guide you through installation.
+
+See: [Git Installation Guide](/verdent/getting-started/git-installation)
 </Accordion>
 
-<Accordion title="How do I check if Git is properly installed?">
-Open a terminal and run:
+<Accordion title="Node.js (optional)">
+Node.js is optional, and only needed if you use MCP servers that run on Node.js.
 
-```bash
-git --version
-```
-
-You should see output like `git version 2.39.0`. If you get an error, see [Git Installation](/verdent/getting-started/git-installation).
+**Minimum version:** Node.js 18+
 </Accordion>
 
-<Accordion title="How do I troubleshoot firewall or connection issues?">
-If Verdent cannot connect to AI services, check these common issues:
+<Accordion title="Firewall / proxy considerations (enterprise)">
+In corporate environments, outbound HTTPS access must be allowed for Verdent service endpoints.  
+Proxy servers should pass through API requests. SSL/TLS inspection may require exceptions.
 
-**Test basic connectivity:**
-- Verify you have active internet access
-- Try accessing other HTTPS services to confirm outbound connections work
-
-**Corporate/Enterprise environments:**
-- Contact your network administrator to whitelist Verdent's API endpoints
-- Ensure outbound HTTPS traffic is allowed through your firewall
-- Check if proxy servers are properly configured to pass through API requests
-- SSL/TLS inspection may need exceptions for Verdent endpoints
-
-**Common symptoms:**
-- Application appears to hang or timeout
-- Authentication failures despite correct credentials
-
-If issues persist after firewall configuration, contact Verdent support for specific endpoint details to whitelist.
+If you continue to see connection failures after network configuration, contact Verdent support for endpoint details.
 </Accordion>
 
 ---
@@ -175,10 +89,10 @@ If issues persist after firewall configuration, contact Verdent support for spec
 ## See Also
 
 <CardGroup cols={2}>
-  <Card title="Git Installation" icon="git" href="/verdent/getting-started/git-installation">
-    Install Git prerequisite
-  </Card>
   <Card title="Installation" icon="download" href="/verdent/getting-started/installation">
     Install Verdent
+  </Card>
+  <Card title="Git Installation" icon="git" href="/verdent/getting-started/git-installation">
+    Manual Git setup (if needed)
   </Card>
 </CardGroup>

@@ -10,7 +10,7 @@ Verdent provides a comprehensive development environment with integrated chat, e
 - Navigate the main interface components
 - Use the chat panel effectively
 - Work with the integrated editor and terminal
-- Review changes with Diff Lens
+- Review changes
 
 ---
 
@@ -22,7 +22,7 @@ Verdent uses a multi-panel layout with six main areas:
 - **Workspace Bar** - Current workspace, branch, workspace actions, and panel toggles
 - **Left Panel** - Task list and task creation
 - **Right Panel** - Source Control and Explorer tabs
-- **Middle Panel** - Chat view, integrated editor, Diff Lens, and terminal
+- **Middle Panel** - Chat view, integrated editor, and terminal
 - **Chat Input Box** - Text input with context controls, mode selection, and send button
 
 <Frame>
@@ -150,7 +150,7 @@ The right panel provides file management and version control:
 
 The middle panel displays your work and can show multiple views.
 
-**Task Changes** - Click to view Diff Lens for all files changed within the current task.
+**Task Changes** - Click to view all files changed within the current task.
 
 **Context Remaining** - Indicates how much context remains within the model for the current conversation.
 
@@ -180,17 +180,6 @@ The middle panel displays your work and can show multiple views.
     - Multiple file tabs
     - Go to definition (for supported languages)
     - Keyboard shortcuts similar to VS Code
-  </Tab>
-  <Tab title="Diff Lens View">
-    **Visual Diff Analysis:**
-    - Side-by-side comparison of changes
-    - Inline diff mode option
-    - Natural language change summaries
-    - Multi-file overview
-
-    **Diff Lens Features:**
-    - Transparent view of all modifications
-    - Re-run, copy content controls
   </Tab>
   <Tab title="Terminal View">
     **Integrated Terminal:**
@@ -277,7 +266,6 @@ After Verdent completes changes, the Review Changes component provides visibilit
 
 | Tab | Description |
 |-----|-------------|
-| **Diff Lens** | Visual diff analysis of all file changes |
 | **Code Review** | Structured feedback and suggestions |
 
 **Features:**
@@ -289,30 +277,6 @@ After Verdent completes changes, the Review Changes component provides visibilit
 <Note>
 In Agent Mode, changes execute autonomously. Use Review Changes after completion to understand what changed, then use Source Control to commit, modify, or revert.
 </Note>
-
----
-
-## Diff Lens Panel
-
-Diff Lens provides comprehensive change review with transparent visibility:
-
-**View Modes:**
-
-- **Side-by-Side** - Original file on left, modified file on right. Removed lines highlighted in red, added lines in green.
-- **Inline View** - Single-column unified diff showing all changes in sequence.
-
-**Navigation:**
-- Click file names to open in editor
-- Multi-file view shows all changed files at once
-
-**Diff Lens Features:**
-
-| Feature | Description |
-|---------|-------------|
-| **Side-by-Side** | Compare original and modified |
-| **Inline View** | Single-column unified diff |
-| **Natural Language Summaries** | Understand what changed and why |
-| **Multi-File View** | See all changed files at once |
 
 ---
 
@@ -400,7 +364,7 @@ Yes. Tasks share the workspace file state, and context is preserved when switchi
 </Accordion>
 
 <Accordion title="How do I see what files changed in my current task?">
-Click **Task Changes** in the middle panel to view Diff Lens for all files changed within the current task.
+Click **Task Changes** in the middle panel to view all files changed within the current task.
 </Accordion>
 
 <Accordion title="What does 'Context Remaining' mean?">

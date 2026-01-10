@@ -96,14 +96,14 @@ Create a hello_world.txt file with a greeting message
     Verdent creates the file autonomously (Agent Mode is fully autonomous)
   </Step>
   <Step title="Review Results">
-    Diff Lens shows what was created, Code Review provides feedback
+    Review what was created, Code Review provides feedback
   </Step>
 </Steps>
 
 **Understanding Agent Mode:**
 
 In Agent Mode (default), Verdent executes operations autonomously without per-action approval. After completion:
-- **Diff Lens** shows exactly what changed
+- **Task Changes** shows exactly what changed
 - **Code Review** provides structured feedback
 - **Source Control** lets you commit, revert, or modify changes
 
@@ -247,7 +247,7 @@ For your first projects, start with single-workspace workflows. Use parallel exe
 | Create Workspace | **New Workspace** | Create isolated worktree |
 | Switch Workspace | Select from workspaces in top bar | Navigate between workspaces |
 | Open Settings | **Verdent** → **Settings** | Configure Verdent |
-| View Diff Lens | **Source Control** → Select file | Review AI-generated changes |
+| View Changes | **Source Control** → Select file | Review AI-generated changes |
 
 ---
 
@@ -309,7 +309,7 @@ Yes, but use different workspaces. Never have both tools modifying the same file
 
 <Accordion title="How do I rebase workspace changes?">
 1. Complete work in the workspace
-2. Review changes with Diff Lens
+2. Review changes
 3. Use **Workspace Actions** → **Rebase to Master** to apply changes
 4. Optionally delete the workspace after rebasing
 </Accordion>

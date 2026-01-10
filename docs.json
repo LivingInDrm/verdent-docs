@@ -35,7 +35,6 @@
               "verdent/core-features/project-switching",
               "verdent/core-features/plan-mode",
               "verdent/core-features/code-review",
-              "verdent/core-features/difflens",
               "verdent/core-features/context-awareness",
               "verdent/core-features/mcp-integration"
             ]

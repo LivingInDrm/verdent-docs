@@ -14,12 +14,13 @@ Before installing Verdent, ensure your system meets these prerequisites:
 ### System Requirements
 
 * **Operating System**: macOS 11+ or Windows 10+ (64-bit)
-* **Git**: Version 2.20 or higher ([Installation Guide](/verdent/getting-started/git-installation))
+* **Git**: Version 2.20 or higher ([Installation Guide](/verdent/getting-started/git-installation))  
+  Verdent uses Git worktrees for workspace isolation. Your project folder does not need to be a Git repository, but some features require Git and Verdent may guide you to initialize a repo when needed.
 * **Internet Connection**: Active connection required for AI service communication
 
 ### Optional but Recommended
 
-* **Disk Space**: 2 GB+ for worktrees and caching
+* **Disk Space**: At least 2 GB free (more recommended for large repositories, worktrees, and caching)
 
 See [System Requirements](/verdent/getting-started/system-requirements) for detailed compatibility information.
 
@@ -51,7 +52,7 @@ Select your operating system to download the appropriate installer.
     Open Applications and double-click Verdent
   </Step>
   <Step title="Security Approval">
-    If prompted, go to **System Preferences → Security & Privacy** and click **Open Anyway**
+    If prompted, open **System Settings (or System Preferences) → Privacy & Security / Security & Privacy** and click **Open Anyway**
   </Step>
 </Steps>
 
@@ -74,7 +75,7 @@ Select your operating system to download the appropriate installer.
     Click **Yes** when prompted by User Account Control
   </Step>
   <Step title="Installation Options">
-    Choose installation directory (default recommended)
+    Follow the installer prompts (some builds may not offer a custom installation directory)
   </Step>
   <Step title="Complete">
     Click **Install** and wait for completion
@@ -128,7 +129,7 @@ Confirm your installation is working correctly with these simple checks:
 ### Visual Verification
 
 1. **Application Icon** - Verdent appears in Applications (macOS) or Start Menu (Windows)
-2. **Signed In** - User Center shows in the top bar after authentication
+2. **Signed In** - You can see your account status in the app after authentication (e.g., avatar/email)
 
 ### Functional Verification
 
@@ -142,7 +143,7 @@ Confirm your installation is working correctly with these simple checks:
   </Step>
 
   <Step title="Receive Response">
-    Verdent should analyze your project and provide a response within seconds.
+    Verdent should analyze your project and provide a response shortly.
   </Step>
 </Steps>
 
@@ -153,7 +154,7 @@ Confirm your installation is working correctly with these simple checks:
 * Can send prompts and receive responses
 
 <Warning>
-  Verdent requires an active internet connection. If prompts aren't responding, verify your network connectivity and firewall configuration allows outbound HTTPS to Verdent's API endpoints.
+  Verdent requires an active internet connection for AI features. If prompts aren't responding, verify your network connectivity and ensure your firewall allows outbound HTTPS to Verdent's API endpoints.
 </Warning>
 
 ---
@@ -165,9 +166,9 @@ Confirm your installation is working correctly with these simple checks:
     **Problem:** "Verdent cannot be opened because it is from an unidentified developer"
 
     **Solution:**
-    1. Open **System Preferences → Security & Privacy**
-    2. Click the **General** tab
-    3. Click **Open Anyway** next to the Verdent message
+    1. Open **System Settings (or System Preferences) → Privacy & Security / Security & Privacy**
+    2. Find the Verdent warning message
+    3. Click **Open Anyway**
     4. Confirm by clicking **Open**
   </Tab>
   <Tab title="Windows Defender">
@@ -175,8 +176,8 @@ Confirm your installation is working correctly with these simple checks:
 
     **Solution:**
     1. Click **More info** on the SmartScreen popup
-    2. Click **Run anyway**
-    3. The installer is code-signed and safe to run
+    2. If you downloaded Verdent from the official website and trust the source, click **Run anyway**
+    3. Continue the installation
   </Tab>
 </Tabs>
 
@@ -194,7 +195,7 @@ Verdent checks for updates automatically on launch. When an update is available:
 2. Click **Update** to download and install
 3. Restart the application
 
-You can also check manually: **Help → Check for Updates**
+You can also check manually from the app menu (for example: **Help → Check for Updates**).
 </Accordion>
 
 <Accordion title="How do I uninstall Verdent?">

@@ -1,24 +1,29 @@
 ---
 title: Git Installation
-description: "Installing Git as a prerequisite for Verdent"
+description: "Installing Git for Verdent"
 ---
 
-Git is **required** for Verdent. The application uses git worktrees for workspace isolation and parallel agent execution.
+Verdent uses **Git worktrees** to create isolated workspaces. Git is a required dependency, but you **don’t need to install it ahead of time**.
+
+<Note>
+On first launch, Verdent checks whether Git is available and compatible.  
+If Git is missing or outdated, Verdent will prompt you and guide you through installation.  
+This page provides manual installation options if you prefer to set it up yourself.
+</Note>
 
 ---
 
-## Why Git is Required
+## Why Verdent Uses Git
 
-Verdent's parallel execution architecture depends on git worktrees:
+Verdent relies on Git worktrees to manage isolated workspaces safely:
 
-| Feature | Git Requirement |
-|---------|-----------------|
-| **Workspace Isolation** | Git worktrees provide isolated working directories |
-| **Parallel Agents** | Each agent works in a separate worktree |
-| **Branch Management** | Each worktree has its own branch |
-| **Rebase Integration** | Standard git rebase workflow |
+| Feature | What Git Enables |
+|---------|------------------|
+| **Workspace Isolation** | Separate working directories via worktrees |
+| **Independent Changes** | Each workspace can have its own branch and state |
+| **Git Workflow Compatibility** | Works with standard Git tools and workflows |
 
-**Minimum Version:** Git 2.20+
+**Minimum Version:** Git 2.20+  
 **Recommended Version:** Git 2.30+
 
 ---
@@ -26,25 +31,27 @@ Verdent's parallel execution architecture depends on git worktrees:
 ## macOS Installation
 
 <Tabs>
-  <Tab title="Homebrew (Recommended)">
-    If you have Homebrew installed:
+<Tab title="Homebrew (Recommended)">
+If you already use Homebrew:
 
-    ```bash
-    brew install git
-    ```
-  </Tab>
-  <Tab title="Xcode Command Line Tools">
-    The simplest way to install Git on macOS:
+~~~bash
+brew install git
+~~~
+</Tab>
 
-    ```bash
-    xcode-select --install
-    ```
+<Tab title="Xcode Command Line Tools">
+A common option on macOS:
 
-    A dialog will appear asking to install the command line developer tools. Click **Install**.
-  </Tab>
-  <Tab title="Official Installer">
-    Download from [git-scm.com/download/mac](https://git-scm.com/download/mac) and run the installer.
-  </Tab>
+~~~bash
+xcode-select --install
+~~~
+
+A dialog will appear asking to install the command line developer tools. Click **Install**.
+</Tab>
+
+<Tab title="Official Installer">
+Download from [git-scm.com/download/mac](https://git-scm.com/download/mac) and run the installer.
+</Tab>
 </Tabs>
 
 ---
@@ -52,39 +59,41 @@ Verdent's parallel execution architecture depends on git worktrees:
 ## Windows Installation
 
 <Tabs>
-  <Tab title="Git for Windows (Recommended)">
-    <Steps>
-      <Step title="Download">
-        Download from [git-scm.com/download/win](https://git-scm.com/download/win)
-      </Step>
-      <Step title="Run Installer">
-        Run the downloaded `.exe` file
-      </Step>
-      <Step title="Installation Options">
-        Accept default options or customize:
-        - **Editor**: Choose your preferred editor
-        - **PATH**: Select "Git from the command line and also from 3rd-party software"
-        - **Line endings**: Choose based on your team's preferences
-      </Step>
-      <Step title="Complete">
-        Click Install and wait for completion
-      </Step>
-    </Steps>
-  </Tab>
-  <Tab title="Winget">
-    If you have Windows Package Manager:
+<Tab title="Git for Windows (Recommended)">
+<Steps>
+<Step title="Download">
+Download from [git-scm.com/download/win](https://git-scm.com/download/win)
+</Step>
 
-    ```powershell
-    winget install Git.Git
-    ```
-  </Tab>
-  <Tab title="Scoop">
-    If you have Scoop:
+<Step title="Run Installer">
+Run the downloaded `.exe` file
+</Step>
 
-    ```powershell
-    scoop install git
-    ```
-  </Tab>
+<Step title="Installation Options">
+You can accept defaults. If prompted, ensure Git is available from your terminal (recommended).
+</Step>
+
+<Step title="Complete">
+Click Install and wait for completion
+</Step>
+</Steps>
+</Tab>
+
+<Tab title="Winget">
+If you have Windows Package Manager:
+
+~~~powershell
+winget install Git.Git
+~~~
+</Tab>
+
+<Tab title="Scoop">
+If you have Scoop:
+
+~~~powershell
+scoop install git
+~~~
+</Tab>
 </Tabs>
 
 ---
@@ -93,14 +102,15 @@ Verdent's parallel execution architecture depends on git worktrees:
 
 After installation, verify Git is properly installed:
 
-```bash
+~~~bash
 git --version
-```
+~~~
 
 **Expected output:**
-```
+
+~~~text
 git version 2.39.0
-```
+~~~
 
 Your version number may differ. Verdent requires **Git 2.20+**.
 
@@ -108,62 +118,54 @@ Your version number may differ. Verdent requires **Git 2.20+**.
 
 ## Upgrading Git
 
-If you have an older version of Git, upgrade to meet requirements:
+If your Git version is older than required, upgrade it:
 
 <Tabs>
-  <Tab title="macOS">
-    ```bash
-    # With Homebrew
-    brew upgrade git
-    ```
-  </Tab>
-  <Tab title="Windows">
-    Download the latest version from [git-scm.com](https://git-scm.com/download/win) and run the installer. It will upgrade your existing installation.
-  </Tab>
+<Tab title="macOS">
+~~~bash
+# With Homebrew
+brew upgrade git
+~~~
+</Tab>
+
+<Tab title="Windows">
+Download the latest version from [git-scm.com/download/win](https://git-scm.com/download/win) and run the installer. It will upgrade your existing installation.
+</Tab>
 </Tabs>
 
 ---
 
-## Initial Configuration
+## Optional: Initial Configuration (for commits)
 
-After installing Git, configure your identity:
+If you plan to create commits, Git may require an author name and email:
 
-```bash
+~~~bash
 git config --global user.name "Your Name"
 git config --global user.email "your.email@example.com"
-```
+~~~
 
-These settings are used for commit authorship.
+<Note>
+If you don’t commit changes, you may not need to set these values. Verdent or Git will prompt you when required.
+</Note>
 
 ---
 
 ## FAQs
 
 <Accordion title="What is Git?">
-Git is a free, open-source version control system that tracks changes to your code. It allows you to save snapshots of your project, collaborate with others, and manage different versions of your work. Verdent uses Git's worktree feature to create isolated workspaces for parallel agent execution.
-</Accordion>
-
-<Accordion title="Why does Verdent require such a recent Git version?">
-Git worktree functionality has improved significantly in recent versions:
-
-- **Git 2.20+**: Basic worktree support stability
-- **Git 2.30+**: Improved worktree management commands
-- **Git 2.35+**: Better worktree repair and move operations
-
-Older versions may work but could have issues with worktree management.
+Git is a free, open-source version control system that tracks changes to your files. Verdent uses Git worktrees to create isolated workspaces.
 </Accordion>
 
 <Accordion title="Can I use Verdent without Git?">
-No. Git worktrees are fundamental to Verdent's parallel execution architecture. Without Git, the application cannot:
-
-- Create isolated workspaces
-- Run parallel agents
-- Manage branches for tasks
-- Rebase completed work
+No. Git worktrees are fundamental to Verdent’s workspace isolation. Without Git, Verdent cannot create or manage isolated workspaces.
 </Accordion>
 
 <Accordion title="What if my project isn't a Git repository?">
-Verdent handles this automatically. If your project doesn't have Git initialized, Verdent creates its own Git repository for tracking changes and enabling workspace isolation.
+Verdent can still work with folders that are not Git repositories. If Git initialization is required for workspace isolation, Verdent will prompt you and guide you through the next step.
+</Accordion>
+
+<Accordion title="Why do I need Git 2.20+?">
+Verdent requires Git 2.20+ for compatibility with worktree-based workflows. We recommend Git 2.30+ for smoother worktree operations.
 </Accordion>
 
 ---

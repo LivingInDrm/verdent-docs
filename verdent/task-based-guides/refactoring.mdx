@@ -9,7 +9,6 @@ Verdent's workspace isolation makes refactoring safer by allowing you to experim
 
 - Use workspace isolation for safe refactoring
 - Execute multi-file refactoring workflows
-- Compare changes with Diff Lens
 - Leverage parallel agents for large refactors
 
 ---
@@ -38,7 +37,7 @@ Verdent's workspace isolation makes refactoring safer by allowing you to experim
     In the input box, describe the refactoring changes you want
   </Step>
   <Step title="Review Changes">
-    Click **Task Changes** in the middle panel to open Diff Lens and review all modifications
+    Click **Task Changes** in the middle panel to review all modifications
   </Step>
   <Step title="Rebase or Discard">
     Click **Workspace Actions → Rebase to master** if satisfied, or **Delete Workspace** in the Workspace Bar to discard
@@ -99,21 +98,11 @@ Verdent's workspace isolation makes refactoring safer by allowing you to experim
 
 ## Comparing Changes
 
-### Diff Lens for Refactoring Review
-
-Diff Lens provides comprehensive change review:
-
-| Feature | Use For |
-|---------|---------|
-| **Side-by-side view** | Compare original and refactored code |
-| **Multi-file overview** | See all changed files at once |
-| **Selective accept** | Accept individual changes |
-
 ### Review Workflow
 
 <Steps>
-  <Step title="Open Diff Lens">
-    Click **Task Changes** in the middle panel to open Diff Lens
+  <Step title="Open Task Changes">
+    Click **Task Changes** in the middle panel to review changes
   </Step>
   <Step title="Review Each File">
     Navigate through changed files
@@ -245,8 +234,5 @@ This keeps conflict resolution contained to the workspace.
 <CardGroup cols={2}>
   <Card title="Workspace Isolation" icon="code-branch" href="/verdent/core-features/workspace-isolation">
     How workspaces enable safe refactoring
-  </Card>
-  <Card title="Diff Lens" icon="eye" href="/verdent/core-features/difflens">
-    Visual diff analysis for change review
   </Card>
 </CardGroup>

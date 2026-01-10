@@ -17,7 +17,6 @@ Answers to frequently asked questions about Verdent, organized by topic.
 | **Parallel agents** | Multiple agents in separate workspaces | Single agent per window |
 | **Workspace isolation** | Git worktrees for isolation | VS Code workspace |
 | **Project management** | Multi-project with instant switching | Per-workspace |
-| **Diff Lens** | Built-in visual diff tool | VS Code diff viewer |
 | **Environment** | Standalone app | VS Code extension |
 
 **Both share:**
@@ -133,7 +132,7 @@ Click **All Workspaces** in the top bar to see and switch between active workspa
 </Accordion>
 
 <Accordion title="How do I see what files changed in my current task?">
-Click **Task Changes** in the middle panel to view Diff Lens for all files changed within the current task.
+Click **Task Changes** in the middle panel to view all files changed within the current task.
 </Accordion>
 
 <Accordion title="What does 'Context Remaining' mean?">
@@ -204,7 +203,7 @@ No. Verdent does not support opening a project that is inside another open proje
     Finish and commit all changes in the worktree
   </Step>
   <Step title="Review">
-    Review changes with Diff Lens
+    Review changes
   </Step>
   <Step title="Rebase">
     Use **Workspace → Rebase to Master** to integrate changes
@@ -423,25 +422,6 @@ Standard models have 200K token context windows sufficient for most tasks. Exten
 You must manually start a new session to reset context—Verdent does not automatically clear context. Best practice: reset after completing an atomic unit of work, testing, and committing to version control.
 </Accordion>
 
-<Accordion title="How do I choose the right model for my task?">
-Match model to task complexity and budget:
-
-**Claude Haiku 4.5** (fastest, lowest cost):
-- Quick bug fixes and simple code generation
-- Routine operations and high-frequency tasks
-- Parallel tasks where speed matters
-
-**Claude Sonnet 4.5** (balanced) - Default:
-- General development and everyday coding
-- Feature implementation and code reviews
-- Most development scenarios
-
-**Claude Sonnet 4.5 1M** (extended context):
-- Large codebases requiring extensive context
-- Complex architectural decisions
-- Multi-file refactoring
-</Accordion>
-
 <Accordion title="Does 1M context cost more credits?">
 Yes. Extended context models process more tokens, which increases credit consumption. Use standard context for routine tasks.
 </Accordion>
@@ -467,7 +447,7 @@ No. Subagents have isolated context windows. Only the final results are returned
 </Accordion>
 
 <Accordion title="Can I configure subagent models?">
-Yes. @Verifier can be configured to use a different model in Settings for cost optimization.
+Yes, when customizing subagents, you can configure which model to use.
 </Accordion>
 
 ---
@@ -513,19 +493,6 @@ All common programming languages are supported. Review quality is highest for po
 **Workaround:** Reference binary files in code but modifications require external tools.
 </Accordion>
 
-<Accordion title="What programming languages does Verdent support best?">
-**Excellent support:**
-- JavaScript, TypeScript, Python, React, Vue, Angular
-- Node.js, Go, Java/Spring, C#/.NET
-- Swift, Kotlin, Flutter
-
-**Very good support:** Rust, C/C++, Ruby, R
-
-**Good support:** PHP, Assembly, Julia
-
-Common languages have stronger support due to extensive training data.
-</Accordion>
-
 <Accordion title="How long can bash commands run?">
 **Maximum timeout:** 120 seconds (2 minutes)
 
@@ -535,30 +502,6 @@ Commands exceeding 2 minutes will be automatically terminated.
 - Break into smaller commands
 - Run in background and check results separately
 - Execute manually in your terminal
-</Accordion>
-
----
-
-## Diff Lens
-
-<Accordion title="Can I undo changes shown in Diff Lens?">
-Before committing, changes exist only in the workspace. You can discard changes using git checkout or by asking Verdent to revert. After committing, use standard git operations to revert.
-</Accordion>
-
-<Accordion title="Does Diff Lens work with all file types?">
-Diff Lens shows diffs for text-based files. Binary files (images, compiled code) will show as changed but without line-by-line diffs.
-</Accordion>
-
-<Accordion title="Can I see Diff Lens for previous changes?">
-Diff Lens focuses on recent agent changes within your current session. For historical changes, use standard git diff or git log commands.
-</Accordion>
-
-<Accordion title="Does Diff Lens use credits?">
-Diff Lens generation uses minimal credits. The cost is primarily in the agent work that creates the changes, not in viewing them.
-</Accordion>
-
-<Accordion title="Can I export Diff Lens output?">
-Use standard git diff commands to generate exportable diff output. Diff Lens is designed for in-app review rather than export.
 </Accordion>
 
 ---
@@ -695,7 +638,7 @@ Credits are shared between Desktop and VS Code extension.
 </Accordion>
 
 <Accordion title="Do unused credits roll over to the next month?">
-No. Credits reset each billing cycle. Plan your usage to maximize value each month.
+Subscription credits expire monthly based on the subscription cycle, while Pay-As-You-Go credits remain valid permanently.
 </Accordion>
 
 <Accordion title="Can I share credits across different Verdent products?">
@@ -710,10 +653,6 @@ Open User Center from the top bar to view:
 - Top-up options
 </Accordion>
 
-<Accordion title="What models consume the most credits?">
-Claude Sonnet 4.5 1M (extended context) consumes the most credits per request. Claude Haiku 4.5 is the most credit-efficient option for routine tasks.
-</Accordion>
-
 ---
 
 ## Troubleshooting
@@ -724,7 +663,7 @@ Claude Sonnet 4.5 1M (extended context) consumes the most credits per request. C
     Click **Stop** to halt the operation
   </Step>
   <Step title="Review">
-    Check Diff Lens or `git status` for changes made
+    Check `git status` for changes made
   </Step>
   <Step title="Decide">
     - Keep changes: Continue from where stopped
@@ -766,7 +705,7 @@ If not in git:
 
 <Accordion title="Agent making wrong changes?">
 - Use **Stop** to halt immediately
-- Review changes with Diff Lens
+- Review changes in Source Control
 - Use git to revert if needed
 - Provide clearer instructions and retry
 </Accordion>
